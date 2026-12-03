@@ -119,6 +119,12 @@ in
       source = files/vibe-sandboxed.sh;
       executable = true;
     };
+    # issue_radar - Gather the data for the issue-radar digest (GitLab, Jira,
+    # Sentry) from the already authenticated CLIs.
+    ".local/bin/issue_radar" = {
+      source = files/issue_radar.py;
+      executable = true;
+    };
     ".vibe/AGENTS.md" = {
       source = files/AGENTS.md;
     };
