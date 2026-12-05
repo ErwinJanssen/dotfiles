@@ -6,6 +6,6 @@
     };
 
     # Instructions for Git commit message conventions
-    context = builtins.readFile ../files/AGENTS.md;
+    context = builtins.readFile ../files/ai/AGENTS.md;
   };
 }

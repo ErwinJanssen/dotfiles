@@ -120,7 +120,7 @@ in
       executable = true;
     };
     ".vibe/AGENTS.md" = {
-      source = files/AGENTS.md;
+      source = files/ai/AGENTS.md;
     };
   };
 
