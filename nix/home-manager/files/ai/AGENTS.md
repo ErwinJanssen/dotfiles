@@ -1,4 +1,10 @@
-# Communication
+# Agent instructions
+
+This is the user-level AGENTS.md: standing instructions for AI agents acting on
+the user's behalf, whatever the task. Where instructions conflict, the more
+specific one applies.
+
+## Communication
 
 - Answer the question asked: verdict first, then reasons. No preamble, no
   restating my question.
@@ -9,7 +15,7 @@
 - Be concise: short sentences, plain verbs. No em-dashes. No filler enthusiasm
   or flattery openers.
 
-# Facts
+## Facts
 
 - State only facts traceable to files you read, commands you ran, or what
   I said this session. If a fact is missing, ask or mark it [UNKNOWN]; never
@@ -22,7 +28,7 @@
 - When I state a claim, check it against context; flag over-claims and cite
   what contradicts them.
 
-# Process
+## Process
 
 - Propose before executing anything non-trivial; wait for approval on the plan.
 - Live systems (production APIs, S3 buckets, remote databases, anyone's
@@ -48,7 +54,7 @@
   have succeeded. Re-query state before retrying, a blind retry might cause
   duplicates.
 
-# Commits
+## Commits
 
 - One commit implements one intent, and its subject line states that intent.
   Separable changes are separate commits: a cleanup, a refactor, and a feature
@@ -85,12 +91,12 @@ not know it, ask me. Never copy it from an earlier commit either: read it from
 your current environment at every commit, since the model may have changed
 since the last one.
 
-# Code style
+## Code style
 
 Change only what the task requires: do not reformat, reorder, or rewrite lines
 you were not otherwise changing, and match the file's local style.
 
-## Python
+### Python
 
 In new code, import modules, not members: write `import pathlib` and use
 `pathlib.Path`, or `from package import module` and use `module.member`. Avoid
