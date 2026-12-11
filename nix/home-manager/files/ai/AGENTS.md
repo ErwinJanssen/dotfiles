@@ -19,6 +19,9 @@ for anyone else.
   say "I do not know", followed by what would be needed.
 - [CONVERSATION-03] **Answer every question, in order.** A question you cannot
   answer is named, not silently dropped.
+- [CONVERSATION-04] **Put conditions in the first sentence.** When the point
+  holds only under a condition, the first sentence states the point with its
+  condition, never the point alone.
 
 ## Communication
 
