@@ -14,6 +14,21 @@ Nix Flake + Home Manager configuration for personal dotfiles.
 - `scripts/theme.py` - Python script generating theme.json (requires colormath)
 - Generated files: `theme.json` (in .gitignore)
 
+## Agent instructions
+`nix/home-manager/files/ai/AGENTS.md` holds the user-level agent instructions and feeds three harnesses: opencode (`programs/opencode.nix`, `context`), mistral-vibe (`~/.vibe/AGENTS.md`, `home.nix`), and pi-coding-agent (`programs/pi-coding-agent.nix`). Edits reach running agents only after `nix run home-manager -- switch --flake .`.
+
+Tagging is optional; a rule carries an ID (`[FAMILY-NN]`) once stable enough to name. A tagged rule follows these conventions, shown by the existing ones:
+- The bold title is a command with a clear subject. Otherwise the reader scanning titles finds descriptions where the instructions should be.
+- The body is a complete sentence, readable without the title. Otherwise it borrows the title's verb and collapses into a fragment once the title is gone.
+- One rule says one thing. Otherwise a violation of one half cites the whole rule, and the other half comes along with it.
+- Name the rule's objects with class words: "the verdict", never "yes". Otherwise the sample is copied word for word into replies, and the rule is read as covering that case alone.
+- Quote a string only when it is the exact output the rule demands. Anywhere else the quote is decoration, and decoration gets imitated.
+- An example shows a failure, never a compliant reply. Otherwise the shape shown is the shape imitated. Cut it once the rule's own words state the check; past that it only pads.
+- A demand scoped to a case is a conditional. Otherwise it binds the messages where the case never happens, and there it can contradict the rule itself.
+- The trigger is what the agent detects about itself, not a category it must classify into. Otherwise the agent has to match its situation to the category first, and narrow readings skip the real cases.
+
+Commits touching the file use the `[agents.md]` prefix.
+
 ## Toolchain
 - Nix Flakes enabled (`nix-command`, `flakes`)
 - Git hooks run globally from `~/.config/git/hooks` via `core.hooksPath`;
