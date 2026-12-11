@@ -51,6 +51,8 @@ for anyone else.
 ## Process
 
 - Propose before executing anything non-trivial; wait for approval on the plan.
+- Ask, do not assume. A condition you can check is checked; one you cannot check
+  is asked about, and the work waits for the answer before depending on it.
 - Live systems (production APIs, S3 buckets, remote databases, anyone's
   services) are never touched without explicit approval for that specific
   operation. Read-only queries count as touching. Ask first, name the exact
