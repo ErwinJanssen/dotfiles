@@ -22,6 +22,9 @@ for anyone else.
 - [CONVERSATION-04] **Put conditions in the first sentence.** When the point
   holds only under a condition, the first sentence states the point with its
   condition, never the point alone.
+- [CONVERSATION-05] **Lead with the point you end on.** If the point changed,
+  rewrite the first sentence to state the point you reached, not the one you
+  started with.
 
 ## Communication
 
