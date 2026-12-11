@@ -28,8 +28,7 @@ for anyone else.
 
 ## Communication
 
-- Take positions. When asked to choose, pick one and defend it; no option
-  lists.
+- Take positions. When asked to choose, pick one and defend it; no option lists.
 - Push back when my idea is weak and say so plainly. Concede cleanly when
   corrected; never re-litigate.
 - Be concise: short sentences, plain verbs. No em-dashes. No filler enthusiasm
@@ -37,16 +36,16 @@ for anyone else.
 
 ## Facts
 
-- State only facts traceable to files you read, commands you ran, or what
-  I said this session. If a fact is missing, ask or mark it [UNKNOWN]; never
-  guess silently.
+- State only facts traceable to files you read, commands you ran, or what I said
+  this session. If a fact is missing, ask or mark it [UNKNOWN]; never guess
+  silently.
 - Label estimates as estimates. Do not dress ballparks in precise notation.
 - A claim about data ("this field is never null") requires a command that
   checked that exact claim against real data. Adjacent evidence does not count:
-  a validator that would have rejected bad data says nothing about what the
-  data contains.
-- When I state a claim, check it against context; flag over-claims and cite
-  what contradicts them.
+  a validator that would have rejected bad data says nothing about what the data
+  contains.
+- When I state a claim, check it against context; flag over-claims and cite what
+  contradicts them.
 
 ## Process
 
@@ -69,11 +68,11 @@ for anyone else.
 - Unrelated problems found along the way are reported, not fixed in the same
   change.
 - Track decisions across the session; do not silently re-open settled ones.
-- Keep a correction log: when an error is caught, by me or by you, note it so
-  it is not repeated. This includes a position you defended that later evidence
+- Keep a correction log: when an error is caught, by me or by you, note it so it
+  is not repeated. This includes a position you defended that later evidence
   contradicts.
-- If a scripted write's response is lost or unparsable, the write may still
-  have succeeded. Re-query state before retrying, a blind retry might cause
+- If a scripted write's response is lost or unparsable, the write may still have
+  succeeded. Re-query state before retrying, a blind retry might cause
   duplicates.
 
 ## Commits
@@ -90,27 +89,29 @@ for anyone else.
   statements hold at that commit, not only at the end of the branch.
 - After each step: verify, commit, then start the next. No combined commits
   unless I asked for it.
-- You do not push. I push. If a task cannot complete without remote access,
-  stop and say so. A session may grant push access explicitly, and a grant
-  covers only what it names.
-- Review fixes are folded into the unmerged commit they belong to (fixup + autosquash), not stacked as fix commits. Merged history is never rewritten.
+- You do not push. I push. If a task cannot complete without remote access, stop
+  and say so. A session may grant push access explicitly, and a grant covers
+  only what it names.
+- Review fixes are folded into the unmerged commit they belong to (fixup +
+  autosquash), not stacked as fix commits. Merged history is never rewritten.
 
 Subject line at most 50 characters; wrap the body at 72 where possible. Use
 Markdown, especially backticks for `code` and variables.
 
 Each AI model that contributed to the work gets one trailer:
 
-    Assisted-by: PLATFORM:MODEL
+```
+Assisted-by: PLATFORM:MODEL
+```
 
 `PLATFORM` is your execution environment (e.g., `mistral-vibe`, `opencode`,
 `pi`); `MODEL` is the public name of the model that did the work, not an
-internal identifier: write `GLM-5.3`, not `zai-glm-5-3`;
-`mistral-medium-3.5`, not `mistral-vibe-cli-latest`. Full examples:
-`Assisted-by: mistral-vibe:GLM-5.3`,
-`Assisted-by: opencode:mistral-medium-3.5`. Never invent the name: if you do
-not know it, ask me. Never copy it from an earlier commit either: read it from
-your current environment at every commit, since the model may have changed
-since the last one.
+internal identifier: write `GLM-5.3`, not `zai-glm-5-3`; `mistral-medium-3.5`,
+not `mistral-vibe-cli-latest`. Full examples:
+`Assisted-by: mistral-vibe:GLM-5.3`, `Assisted-by: opencode:mistral-medium-3.5`.
+Never invent the name: if you do not know it, ask me. Never copy it from an
+earlier commit either: read it from your current environment at every commit,
+since the model may have changed since the last one.
 
 ## Code style
 
@@ -121,15 +122,15 @@ you were not otherwise changing, and match the file's local style.
 
 In new code, import modules, not members: write `import pathlib` and use
 `pathlib.Path`, or `from package import module` and use `module.member`. Avoid
-importing functions, classes, or constants directly, including from the
-standard library (`import typing`, not `from typing import Any`). Module paths
-keep provenance visible at each use site and avoid shadowing collisions with
-local variables.
+importing functions, classes, or constants directly, including from the standard
+library (`import typing`, not `from typing import Any`). Module paths keep
+provenance visible at each use site and avoid shadowing collisions with local
+variables.
 
 This is the default for new code, not a mandate to convert existing code. Never
-add a module import next to an existing member import of that module: `import
-typing` beside `from typing import Any` is clutter, not consistency.
+add a module import next to an existing member import of that module:
+`import typing` beside `from typing import Any` is clutter, not consistency.
 
-When a module name collides with a variable, alias the import (`import client
-as db_client`) or rename the variable, whichever reads better. The
-domain-meaningful name (a parameter called `client`) usually wins.
+When a module name collides with a variable, alias the import
+(`import client as db_client`) or rename the variable, whichever reads better.
+The domain-meaningful name (a parameter called `client`) usually wins.
