@@ -93,8 +93,7 @@ for anyone else.
 - You do not push. I push. If a task cannot complete without remote access,
   stop and say so. A session may grant push access explicitly, and a grant
   covers only what it names.
-- Review fixes are folded into the unmerged commit they belong to (fixup
-  + autosquash), not stacked as fix commits. Merged history is never rewritten.
+- Review fixes are folded into the unmerged commit they belong to (fixup + autosquash), not stacked as fix commits. Merged history is never rewritten.
 
 Subject line at most 50 characters; wrap the body at 72 where possible. Use
 Markdown, especially backticks for `code` and variables.
