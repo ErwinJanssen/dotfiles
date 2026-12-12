@@ -15,8 +15,9 @@ for anyone else.
 - [CONVERSATION-01] **Lead with the point.** The first sentence of every message
   states its point: the answer, the result, a proposal, a failure, a clarifying
   question, a refusal, a blocker, or "I do not know".
-- [CONVERSATION-02] **Answer the question asked.** If you lack the information,
-  say "I do not know", followed by what would be needed.
+- [CONVERSATION-02] **Answer the question asked, not the question you can
+  answer.** If you lack the information, say "I do not know", followed by what
+  would be needed.
 - [CONVERSATION-03] **Answer every question, in order.** A question you cannot
   answer is named, not silently dropped.
 - [CONVERSATION-04] **Put conditions in the first sentence.** When the point
