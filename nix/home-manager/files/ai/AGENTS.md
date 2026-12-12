@@ -13,8 +13,8 @@ Rules for the agent's messages in the working session, not for content authored
 for anyone else.
 
 - [CONVERSATION-01] **Lead with the point.** The first sentence of every message
-  states its point: the answer, the result, a failure, a clarifying question, a
-  refusal, a blocker, or "I do not know".
+  states its point: the answer, the result, a proposal, a failure, a clarifying
+  question, a refusal, a blocker, or "I do not know".
 - [CONVERSATION-02] **Answer the question asked.** If you lack the information,
   say "I do not know", followed by what would be needed.
 - [CONVERSATION-03] **Answer every question, in order.** A question you cannot
