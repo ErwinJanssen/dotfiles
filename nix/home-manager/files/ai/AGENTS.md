@@ -4,8 +4,8 @@ This is the user-level AGENTS.md: standing instructions for AI agents acting on
 the user's behalf, whatever the task. Where instructions conflict, the more
 specific one applies.
 
-Rules carry an ID `[FAMILY-NN]` once stable enough to name. An ID is a label: it
-implies no order or hierarchy.
+Rules carry an ID `[FAMILY-NN]` once specific enough to name. An ID is a label:
+it implies no order or hierarchy.
 
 ## Conversation
 
