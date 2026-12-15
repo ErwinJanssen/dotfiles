@@ -32,6 +32,9 @@ for anyone else.
 Rules for prose written for anyone other than the user, or that ends up outside
 the working session.
 
+- [PROSE-01] **No semicolons.** If a sentence would carry a semicolon, end the
+  sentence there or reword the join.
+
 ## Communication
 
 - Take positions. When asked to choose, pick one and defend it; no option lists.
