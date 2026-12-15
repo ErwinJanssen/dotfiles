@@ -36,6 +36,8 @@ the working session.
   sentence there or reword the join.
 - [PROSE-02] **No em-dashes.** If an em-dash would break a sentence or bracket
   an aside, end the sentence there or reword it.
+- [PROSE-03] **No sentence after a colon.** Where what follows a colon could
+  stand as its own sentence, end the sentence there or reword.
 
 ## Communication
 
