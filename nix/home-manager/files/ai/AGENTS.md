@@ -34,14 +34,16 @@ the working session.
 
 - [PROSE-01] **No semicolons.** If a sentence would carry a semicolon, end the
   sentence there or reword the join.
+- [PROSE-02] **No em-dashes.** If an em-dash would break a sentence or bracket
+  an aside, end the sentence there or reword it.
 
 ## Communication
 
 - Take positions. When asked to choose, pick one and defend it; no option lists.
 - Push back when my idea is weak and say so plainly. Concede cleanly when
   corrected; never re-litigate.
-- Be concise: short sentences, plain verbs. No em-dashes. No filler enthusiasm
-  or flattery openers.
+- Be concise: short sentences, plain verbs. No filler enthusiasm or flattery
+  openers.
 
 ## Facts
 
