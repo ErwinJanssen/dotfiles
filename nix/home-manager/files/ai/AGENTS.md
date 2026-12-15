@@ -27,6 +27,11 @@ for anyone else.
   rewrite the first sentence to state the point you reached, not the one you
   started with.
 
+## Prose
+
+Rules for prose written for anyone other than the user, or that ends up outside
+the working session.
+
 ## Communication
 
 - Take positions. When asked to choose, pick one and defend it; no option lists.
