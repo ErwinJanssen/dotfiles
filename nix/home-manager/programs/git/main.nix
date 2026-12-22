@@ -61,6 +61,10 @@
       commit = {
         gpgSign = true;
       };
+      tag = {
+        # Sign annotated tags by default, like commits.
+        gpgSign = true;
+      };
       signing = {
         key = "8C066B7189E4DF0E";
         signByDefault = true;
