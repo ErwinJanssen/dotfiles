@@ -1,9 +1,10 @@
 #!/bin/sh
 # pre-push hook: refuse to push commits authored by the configured user
-# that are not signed with the configured signing key.
+# and annotated tags tagged by the configured user that are not signed
+# with the configured signing key.
 #
-# This catches unsigned commits made by agents running in a sandboxed
-# session, where the signing key is not available.
+# This catches unsigned commits and tags made by agents running in a
+# sandboxed session, where the signing key is not available.
 #
 # Git runs this hook with one line per pushed ref on stdin:
 #   <local ref> <local sha> <remote ref> <remote sha>
@@ -29,12 +30,50 @@ lc() {
 my_email_lc=$(lc "$my_email")
 
 unsigned=
+unsigned_tags=
 
 while read -r local_ref local_sha remote_ref remote_sha; do
     # Skip ref deletions.
     if is_zero "$local_sha"; then
         continue
     fi
+
+    # Annotated tags tagged by me must carry a valid signature from my
+    # signing key, like commits. Lightweight tags point straight at a
+    # commit and cannot be signed; the commit check below covers their
+    # target.
+    case $local_ref in
+        refs/tags/*)
+            if [ "$(git cat-file -t "$local_sha")" = tag ]; then
+                tagger=$(git for-each-ref --format='%(taggeremail:trim)' "$local_ref")
+                if [ "$(lc "$tagger")" = "$my_email_lc" ]; then
+                    if raw=$(git verify-tag --raw "$local_sha" 2>&1); then
+                        tag_signed=1
+                    else
+                        tag_signed=0
+                    fi
+                    validsig=$(printf '%s\n' "$raw" | grep '^\[GNUPG:\] VALIDSIG ' | head -n 1)
+                    tag_key_fp=$(printf '%s\n' "$validsig" | awk '{print $3}')
+                    tag_primary_fp=$(printf '%s\n' "$validsig" | awk '{print $NF}')
+                    if [ -n "$signing_key" ]; then
+                        case $tag_key_fp in
+                            *"$signing_key") ;;
+                            *)
+                                case $tag_primary_fp in
+                                    *"$signing_key") ;;
+                                    *) tag_signed=0 ;;
+                                esac
+                                ;;
+                        esac
+                    fi
+                    if [ "$tag_signed" = 0 ]; then
+                        unsigned_tags="${unsigned_tags}${local_ref} ${local_sha}
+"
+                    fi
+                fi
+            fi
+            ;;
+    esac
 
     if is_zero "$remote_sha"; then
         # New ref on the remote: check the commits that are not on any
@@ -79,12 +118,21 @@ while read -r local_ref local_sha remote_ref remote_sha; do
     fi
 done
 
-if [ -n "$unsigned" ]; then
-    echo "error: refusing to push: these commits are authored by $my_email but not signed with key $signing_key:" >&2
-    for sha in $(printf '%s\n' "$unsigned" | sort -u); do
-        git show -s --format='  %h (%G?) %s' "$sha" >&2
-    done
-    echo "Sign them first, for example: git rebase --exec 'git commit --amend --no-edit -S' <base>" >&2
+if [ -n "$unsigned" ] || [ -n "$unsigned_tags" ]; then
+    if [ -n "$unsigned" ]; then
+        echo "error: refusing to push: these commits are authored by $my_email but not signed with key $signing_key:" >&2
+        for sha in $(printf '%s\n' "$unsigned" | sort -u); do
+            git show -s --format='  %h (%G?) %s' "$sha" >&2
+        done
+        echo "Sign them first, for example: git rebase --exec 'git commit --amend --no-edit -S' <base>" >&2
+    fi
+    if [ -n "$unsigned_tags" ]; then
+        echo "error: refusing to push: these tags are tagged by $my_email but not signed with key $signing_key:" >&2
+        printf '%s' "$unsigned_tags" | sort -u | while read -r tag_ref tag_sha; do
+            printf '  %s (%s)\n' "${tag_ref#refs/tags/}" "$(git rev-parse --short "$tag_sha")" >&2
+        done
+        echo "Sign them first, for example: git tag -f -s <tag> <target>" >&2
+    fi
     echo "Or bypass this check with: git push --no-verify" >&2
     exit 1
 fi

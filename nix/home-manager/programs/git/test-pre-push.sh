@@ -1,9 +1,10 @@
 #!/bin/sh
 # Tests for the pre-push hook (./pre-push).
 #
-# Creates a throwaway GPG key and a temporary repository with a local bare
-# remote, then pushes various commit shapes and checks that the hook blocks
-# exactly the unsigned commits authored by the configured user.
+# Creates throwaway GPG keys and a temporary repository with a local bare
+# remote, then pushes various commit and tag shapes and checks that the hook
+# blocks exactly the unsigned commits authored by the configured user and
+# the unsigned annotated tags tagged by them.
 #
 # Usage: nix/home-manager/programs/git/test-pre-push.sh
 
@@ -21,6 +22,10 @@ chmod 700 "$GNUPGHOME"
 gpg --batch --pinentry-mode loopback --passphrase '' \
     --quick-generate-key 'Hook Test <hook-test@example.com>' ed25519 sign never
 key_fp=$(gpg --batch --with-colons --list-keys 'hook-test@example.com' | awk -F: '$1 == "fpr" { print $10; exit }')
+
+gpg --batch --pinentry-mode loopback --passphrase '' \
+    --quick-generate-key 'Other Key <other-key@example.com>' ed25519 sign never
+other_key_fp=$(gpg --batch --with-colons --list-keys 'other-key@example.com' | awk -F: '$1 == "fpr" { print $10; exit }')
 
 repo="$tmp/repo"
 remote="$tmp/remote.git"
@@ -90,6 +95,45 @@ expect_push ok 'the same commit is pushed after signing it' origin feature
 
 # 5. Deleting a remote ref is allowed.
 expect_push ok 'deleting a remote ref is allowed' origin :feature
+
+# 6. A signed annotated tag by the configured user pushes fine.
+git -C "$repo" switch -q main
+git -C "$repo" tag -s -m 'signed tag' v-signed
+expect_push ok 'signed annotated tag by configured user is pushed' origin v-signed
+
+# 7. Unsigned annotated tags by the configured user are blocked, and both
+#    are listed in the error message.
+git -C "$repo" tag -a -m 'unsigned tag 1' v-unsigned-1
+git -C "$repo" tag -a -m 'unsigned tag 2' v-unsigned-2
+if git -C "$repo" push origin v-unsigned-1 v-unsigned-2 >"$tmp/out" 2>&1; then
+    echo 'FAIL - unsigned own tags should be blocked'
+    failures=$((failures + 1))
+elif grep -q 'refusing to push' "$tmp/out" && grep -q 'v-unsigned-1' "$tmp/out" && grep -q 'v-unsigned-2' "$tmp/out"; then
+    echo 'ok   - unsigned own tags are blocked and listed'
+else
+    echo 'FAIL - tag push blocked but error message is missing'
+    sed 's/^/       /' "$tmp/out"
+    failures=$((failures + 1))
+fi
+git -C "$repo" tag -d v-unsigned-1 v-unsigned-2 >/dev/null
+
+# 8. An unsigned annotated tag by a different tagger is allowed: only tags
+#    tagged by the configured user are checked.
+git -C "$repo" -c user.name=Other -c user.email=other@example.com \
+    tag -a -m 'foreign tag' v-foreign
+expect_push ok 'unsigned tag by another tagger is allowed' origin v-foreign
+
+# 9. A lightweight tag cannot carry a signature and is allowed; the commit
+#    check covers the commit it points at.
+git -C "$repo" tag v-light
+expect_push ok 'lightweight tag is allowed' origin v-light
+
+# 10. An annotated tag with a valid signature from a different key is
+#     blocked: the signature must come from the configured signing key.
+git -C "$repo" -c user.signingkey="$other_key_fp" \
+    tag -s -m 'wrong key tag' v-wrongkey
+expect_push fail 'tag signed with a different key is blocked' origin v-wrongkey
+git -C "$repo" tag -d v-wrongkey >/dev/null
 
 if [ "$failures" -gt 0 ]; then
     echo "$failures test(s) failed"
