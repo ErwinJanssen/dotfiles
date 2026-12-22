@@ -135,6 +135,23 @@ git -C "$repo" -c user.signingkey="$other_key_fp" \
 expect_push fail 'tag signed with a different key is blocked' origin v-wrongkey
 git -C "$repo" tag -d v-wrongkey >/dev/null
 
+# 11. One push carrying unsigned commits on multiple refs lists every
+#     commit in the error message.
+git -C "$repo" switch -q -c multi-a
+git -C "$repo" commit -q --allow-empty --no-gpg-sign -m 'unsigned multi a'
+git -C "$repo" switch -q -c multi-b main
+git -C "$repo" commit -q --allow-empty --no-gpg-sign -m 'unsigned multi b'
+if git -C "$repo" push origin multi-a multi-b >"$tmp/out" 2>&1; then
+    echo 'FAIL - unsigned commits on multiple refs should be blocked'
+    failures=$((failures + 1))
+elif grep -q 'unsigned multi a' "$tmp/out" && grep -q 'unsigned multi b' "$tmp/out"; then
+    echo 'ok   - unsigned commits on multiple refs are blocked and all listed'
+else
+    echo 'FAIL - push blocked but not every commit is listed'
+    sed 's/^/       /' "$tmp/out"
+    failures=$((failures + 1))
+fi
+
 if [ "$failures" -gt 0 ]; then
     echo "$failures test(s) failed"
     exit 1

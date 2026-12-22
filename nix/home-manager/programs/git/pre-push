@@ -114,7 +114,9 @@ while read -r local_ref local_sha remote_ref remote_sha; do
     done)
 
     if [ -n "$bad" ]; then
-        unsigned="$unsigned$bad"
+        # One sha per line: a single push can carry several refs.
+        unsigned="${unsigned}${bad}
+"
     fi
 done
 
