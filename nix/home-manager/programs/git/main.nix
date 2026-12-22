@@ -3,7 +3,7 @@
   # Install the pre-push hook that refuses to push unsigned commits authored
   # by the configured user. All repositories use it through core.hooksPath.
   home.file.".config/git/hooks/pre-push" = {
-    source = ./pre-push;
+    source = ./pre-push.py;
     executable = true;
   };
 
