@@ -3,3 +3,6 @@
 /theme.json
 /process-templates.mk
 **/generated
+
+# Python stuff
+__pycache__/
