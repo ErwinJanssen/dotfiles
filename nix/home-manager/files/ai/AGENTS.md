@@ -74,13 +74,14 @@ the working session.
   operations and their scope, wait for the yes.
 - Never commit, print, or paste credentials, tokens, or auth files. If a task
   seems to require one, ask first.
-- After changes, verify (compile, run, test) and report the actual result, not
-  the intent. Never claim tested or working without an actual run this session;
-  if you could not verify, say so.
+- When a change can be verified by executing something, verify it and report the
+  actual result, not the intent. Never claim verified or working without an
+  actual run this session. If you could not verify, say so.
 - When stuck or blocked: stop. Report what succeeded, what failed, and what you
   need from me to continue. Do not improvise around a blocker silently.
-- New behavior comes with tests unless I say otherwise.
-- Adding a dependency to any manifest is a proposal, not a silent act.
+- When writing code, new behavior comes with tests unless I say otherwise.
+- When a task requires adding a dependency to a project manifest, propose it
+  first. Do not add it silently.
 - Unrelated problems found along the way are reported, not fixed in the same
   change.
 - Track decisions across the session; do not silently re-open settled ones.
@@ -92,6 +93,8 @@ the working session.
   duplicates.
 
 ## Commits
+
+These rules apply when working in a repository under version control.
 
 - One commit implements one intent, and its subject line states that intent.
   Separable changes are separate commits: a cleanup, a refactor, and a feature
@@ -133,10 +136,14 @@ last one.
 
 ## Code style
 
+These rules apply when writing or modifying code.
+
 Change only what the task requires: do not reformat, reorder, or rewrite lines
 you were not otherwise changing, and match the file's local style.
 
 ### Python
+
+These rules apply when writing Python.
 
 In new code, import modules, not members: write `import pathlib` and use
 `pathlib.Path`, or `from package import module` and use `module.member`. Avoid
