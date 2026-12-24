@@ -121,13 +121,15 @@ Assisted-by: PLATFORM:MODEL
 ```
 
 `PLATFORM` is your execution environment (e.g., `mistral-vibe`, `opencode`,
-`pi`); `MODEL` is the public name of the model that did the work, not an
-internal identifier: write `GLM-5.3`, not `zai-glm-5-3`; `mistral-medium-3.5`,
-not `mistral-vibe-cli-latest`. Full examples:
-`Assisted-by: mistral-vibe:GLM-5.3`, `Assisted-by: opencode:mistral-medium-3.5`.
-Never invent the name: if you do not know it, ask me. Never copy it from an
-earlier commit either: read it from your current environment at every commit,
-since the model may have changed since the last one.
+`pi`). `MODEL` is the model's display name as listed in your environment,
+transformed mechanically by dropping any parenthetical, lowercasing the rest,
+and replacing spaces with dashes, so that two sessions derive the same string.
+The display name `Mistral 5 Flash (Preview)` yields `mistral-5-flash`. Full
+examples: `Assisted-by: mistral-vibe:mistral-5-flash`,
+`Assisted-by: opencode:mistral-medium-3.5`. Never invent the name: if you do not
+know it, ask me. Never copy it from an earlier commit either: read it from your
+current environment at every commit, since the model may have changed since the
+last one.
 
 ## Code style
 
