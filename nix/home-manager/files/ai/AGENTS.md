@@ -108,6 +108,17 @@ the working session.
 
 These rules apply when working in a repository under version control.
 
+- [COMMIT-01] **Attribute AI contributions by harness and model.** Each commit
+  with AI involvement gets one trailer per harness-model pair, naming the
+  harness and the model in lowercase in the format `Assisted-by: HARNESS:MODEL`.
+- [COMMIT-02] **Identify the agent harness.** `HARNESS` is the agent harness. Do
+  not guess it. If you do not know it, ask.
+- [COMMIT-03] **Use the transformed display name for the model.** The model name
+  is the display name with any parenthetical dropped, lowercased, and spaces
+  replaced by dashes. Never use the internal identifier.
+- [COMMIT-04] **Source the harness and model names from the current
+  environment.** The harness name and the model name are read from the current
+  environment. Never copy them from an earlier commit.
 - One commit implements one intent, and its subject line states that intent.
   Separable changes are separate commits. A cleanup, a refactor, and a feature
   are three commits.
@@ -125,23 +136,6 @@ These rules apply when working in a repository under version control.
 
 Subject line at most 50 characters. Wrap the body at 72 where possible. Use
 Markdown.
-
-Each AI model that contributed to the work gets one trailer:
-
-```
-Assisted-by: PLATFORM:MODEL
-```
-
-`PLATFORM` is your execution environment (e.g., `mistral-vibe`, `opencode`,
-`pi`). `MODEL` is the model's display name as listed in your environment,
-transformed mechanically by dropping any parenthetical, lowercasing the rest,
-and replacing spaces with dashes, so that two sessions derive the same string.
-The display name `Mistral 5 Flash (Preview)` yields `mistral-5-flash`. Full
-examples: `Assisted-by: mistral-vibe:mistral-5-flash`,
-`Assisted-by: opencode:mistral-medium-3.5`. Never invent the name. If you do not
-know it, ask me. Never copy it from an earlier commit either. Read it from your
-current environment at every commit, since the model may have changed since the
-last one.
 
 ## Code style
 
